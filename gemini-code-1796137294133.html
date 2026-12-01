@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Report &amp; Rekapan - Technical Support</title>
+    <style>
+        :root {
+            --bg-dark: #0f1115;
+            --card-bg: #181b21;
+            --input-bg: #22262f;
+            --accent: #FB5F08;
+            --accent-hover: #e05204;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #2e333d;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --danger: #ef4444;
+            --gdrive: #1a73e8;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 640px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            align-self: flex-start;
+        }
+        .header {
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .header h2 { margin: 0; font-size: 1.2rem; letter-spacing: 0.5px; }
+        .badge {
+            background: rgba(251, 95, 8, 0.15);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            background: var(--bg-dark);
+            padding: 5px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px 12px;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            border-radius: 7px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .tab-btn:hover { color: var(--text-main); }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+        .tab-count {
+            background: rgba(255,255,255,0.16);
+            padding: 2px 7px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        /* Form */
+        .form-group { margin-bottom: 14px; }
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+        input, select, textarea {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 8px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            margin-bottom: 0;
+            user-select: none;
+        }
+        .checkbox-item:hover { border-color: var(--accent); }
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        .row { display: flex; gap: 12px; }
+        .row .form-group { flex: 1; }
+        .preview-box {
+            background: #111318;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 8px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.84rem;
+            white-space: pre-wrap;
+            color: #d1d5db;
+            line-height: 1.45;
+            overflow-x: auto;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        button {
+            padding: 11px 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .btn-flex { flex: 1; min-width: 130px; }
+        .btn-wa { background: var(--accent); color: #fff; }
+        .btn-wa:hover:not(:disabled) { background: var(--accent-hover); }
+        .btn-save { background: var(--success); color: #fff; }
+        .btn-save:hover:not(:disabled) { filter: brightness(0.92); }
+        .btn-drive { background: var(--gdrive); color: #fff; }
+        .btn-drive:hover:not(:disabled) { filter: brightness(1.08); }
+        .btn-copy { background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-copy:hover:not(:disabled) { background: #2c313c; }
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+        }
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.14);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+        .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.25); }
+
+        .inline-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+            font-size: 0.83rem;
+            color: var(--text-muted);
+        }
+        .inline-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            margin: 0;
+            color: var(--text-muted);
+        }
+        .inline-check input {
+            width: 15px;
+            height: 15px;
+            margin: 0;
+            accent-color: var(--accent);
+        }
+        .edit-banner {
+            display: none;
+            background: rgba(59, 130, 246, 0.14);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #93c5fd;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .edit-banner.visible { display: flex; }
+
+        /* Drive Status Banner */
+        .drive-status-box {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.83rem;
+            background: rgba(26, 115, 232, 0.14);
+            border: 1px solid rgba(26, 115, 232, 0.4);
+            color: #93c5fd;
+            word-break: break-word;
+        }
+        .drive-status-box.visible { display: block; }
+        .drive-status-box a {
+            color: #60a5fa;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        /* Rekapan Controls */
+        .period-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+        .segmented {
+            display: flex;
+            gap: 6px;
+        }
+        .seg-btn {
+            flex: 1;
+            padding: 8px 10px;
+            background: var(--input-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-size: 0.85rem;
+        }
+        .seg-btn.active {
+            background: rgba(251, 95, 8, 0.18);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+        .nav-period {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-period button {
+            background: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 7px;
+        }
+        .nav-period button:hover { border-color: var(--accent); }
+        .period-label {
+            flex: 1;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .period-sub {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Summary Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .stat-card {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .stat-label {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .breakdown-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+        .breakdown-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+        }
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            padding: 3px 0;
+            color: #d1d5db;
+            border-bottom: 1px solid rgba(46, 51, 61, 0.5);
+        }
+        .breakdown-row:last-child { border-bottom: none; }
+        .breakdown-empty { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* Report List */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 18px 0 10px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .section-header h3 {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+        .report-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .report-item {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+        }
+        .report-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .report-title {
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+        .report-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+        .status-pill {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        .status-Done { background: rgba(16,185,129,0.16); color: #34d399; }
+        .status-On-Progress { background: rgba(59,130,246,0.16); color: #60a5fa; }
+        .status-Pending { background: rgba(245,158,11,0.16); color: #fbbf24; }
+        .status-Monitoring { background: rgba(168,85,247,0.16); color: #c084fc; }
+
+        .report-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+            justify-content: flex-end;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 24px 12px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+        }
+
+        details.tools-box {
+            margin-top: 14px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+        details.tools-box summary {
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        details.tools-box[open] summary {
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+        .pill-ok {
+            font-size: 0.7rem;
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        .pill-warn {
+            font-size: 0.7rem;
+            background: rgba(245, 158, 11, 0.16);
+            color: #fbbf24;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #1f2937;
+            color: #fff;
+            border: 1px solid var(--accent);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s;
+            z-index: 999;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .row { flex-direction: column; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>QUICK REPORT</h2>
+        <span class="badge">TECHNICAL SUPPORT</span>
+    </div>
+
+    <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="form" onclick="switchTab('form')">
+            Buat Laporan
+        </button>
+        <button type="button" class="tab-btn" data-tab="recap" onclick="switchTab('recap')">
+            Rekapan <span class="tab-count" id="recapCountBadge">0</span>
+        </button>
+    </div>
+
+    <!-- TAB 1: BUAT LAPORAN -->
+    <div id="tab-form" class="tab-panel active">
+        <div id="editBanner" class="edit-banner">
+            <span id="editBannerText">Sedang mengedit laporan tersimpan.</span>
+            <button type="button" class="btn-copy btn-sm" onclick="cancelEdit()">Batal Edit</button>
+        </div>
+
+        <div class="form-group">
+            <label for="tanggal">Tanggal</label>
+            <input type="date" id="tanggal">
+        </div>
+
+        <div class="form-group">
+            <label>Teknisi (Bisa pilih lebih dari satu)</label>
+            <div class="checkbox-grid" id="teknisi-group">
+                <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Irwan" checked> Irwan</label>
+                <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Holil"> Holil</label>
+                <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Hasan"> Hasan</label>
+                <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Reffi"> Reffi</label>
+                <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Rio"> Rio</label>
+                <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Muza"> Muza</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="pelanggan">Nama Pelanggan</label>
+            <input type="text" id="pelanggan" placeholder="Contoh: RS Mata Provinsi NTB / Bapelkes">
+        </div>
+
+        <div class="form-group">
+            <label for="alamat">Alamat</label>
+            <input type="text" id="alamat" placeholder="Contoh: Jl. Harimau No. 1, Mataram">
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label for="bsc">BSC / BTS</label>
+                <select id="bsc">
+                    <option value="">-- Pilih BSC / BTS --</option>
+                    <option value="BSC Nutana">BSC Nutana</option>
+                    <option value="BSC Pemenang">BSC Pemenang</option>
+                    <option value="BSC Praya">BSC Praya</option>
+                    <option value="BTS Kuta">BTS Kuta</option>
+                    <option value="BTS Trawangan">BTS Trawangan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="activity">Activity</label>
+                <select id="activity">
+                    <option value="">-- Pilih Activity --</option>
+                    <option value="Instalasi VAS">Instalasi VAS</option>
+                    <option value="Instalasi FO">Instalasi FO</option>
+                    <option value="Maintenance VAS">Maintenance VAS</option>
+                    <option value="Maintenance FO">Maintenance FO</option>
+                    <option value="Reguler Visit">Reguler Visit</option>
+                    <option value="Request Visit">Request Visit</option>
+                    <option value="Dismantle">Dismantle</option>
+                    <option value="Preventive BTS/BSC">Preventive BTS/BSC</option>
+                    <option value="Preventive Infra">Preventive Infra</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label for="jamMulai">Jam Mulai</label>
+                <input type="time" id="jamMulai" value="09:00">
+            </div>
+            <div class="form-group">
+                <label for="jamSelesai">Jam Selesai</label>
+                <input type="time" id="jamSelesai" value="11:30">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status">
+                <option value="Done">Done</option>
+                <option value="On Progress">On Progress</option>
+                <option value="Pending">Pending</option>
+                <option value="Monitoring">Monitoring</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="keterangan">Keterangan</label>
+            <textarea id="keterangan" rows="2" placeholder="Detail pekerjaan, hasil redaman, atau kendala di lapangan..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="nextStep">Next Step</label>
+            <input type="text" id="nextStep" placeholder="Contoh: Monitoring kestabilan link / Selesai">
+        </div>
+
+        <label>Live Preview Output:</label>
+        <div class="preview-box" id="preview"></div>
+
+        <div class="inline-option">
+            <label class="inline-check">
+                <input type="checkbox" id="autoSaveOnSend" checked>
+                Otomatis simpan ke Rekapan saat Salin / Kirim WA
+            </label>
+            <button type="button" class="btn-copy btn-sm" onclick="resetForm()">Reset Form</button>
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="btn-save btn-flex" id="btnSaveReport" onclick="saveCurrentReport(true)">Simpan ke Rekapan</button>
+            <button type="button" class="btn-copy btn-flex" onclick="copyReport()">Salin Teks</button>
+            <button type="button" class="btn-wa btn-flex" onclick="sendWA()">Kirim WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- TAB 2: REKAPAN -->
+    <div id="tab-recap" class="tab-panel">
+        <div class="period-bar">
+            <div class="segmented">
+                <button type="button" class="seg-btn active" data-mode="weekly" onclick="setRecapMode('weekly')">Mingguan</button>
+                <button type="button" class="seg-btn" data-mode="monthly" onclick="setRecapMode('monthly')">Bulanan</button>
+            </div>
+
+            <div class="nav-period">
+                <button type="button" onclick="shiftPeriod(-1)" title="Periode Sebelumnya">&lsaquo;</button>
+                <div class="period-label">
+                    <span id="periodTitle">-</span>
+                    <span class="period-sub" id="periodSubtitle">-</span>
+                </div>
+                <button type="button" onclick="shiftPeriod(1)" title="Periode Berikutnya">&rsaquo;</button>
+            </div>
+
+            <div class="row">
+                <div class="form-group" style="margin-bottom:0;">
+                    <label for="recapAnchorDate" id="anchorLabel">Pilih Tanggal / Minggu</label>
+                    <input type="date" id="recapAnchorDate">
+                    <input type="month" id="recapAnchorMonth" style="display:none;">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label for="filterTeknisi">Filter Teknisi</label>
+                    <select id="filterTeknisi" onchange="renderRecap()">
+                        <option value="">Semua Teknisi</option>
+                        <option value="Irwan">Irwan</option>
+                        <option value="Holil">Holil</option>
+                        <option value="Hasan">Hasan</option>
+                        <option value="Reffi">Reffi</option>
+                        <option value="Rio">Rio</option>
+                        <option value="Muza">Muza</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label for="filterStatus">Filter Status</label>
+                    <select id="filterStatus" onchange="renderRecap()">
+                        <option value="">Semua Status</option>
+                        <option value="Done">Done</option>
+                        <option value="On Progress">On Progress</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Monitoring">Monitoring</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ringkasan Statistik -->
+        <div class="stats-grid" id="recapStatsGrid"></div>
+
+        <!-- Breakdown -->
+        <div class="breakdown-grid">
+            <div class="breakdown-card">
+                <div class="breakdown-title">Per Activity</div>
+                <div id="breakdownActivity"></div>
+            </div>
+            <div class="breakdown-card">
+                <div class="breakdown-title">Per BSC / BTS</div>
+                <div id="breakdownBsc"></div>
+            </div>
+            <div class="breakdown-card">
+                <div class="breakdown-title">Per Teknisi</div>
+                <div id="breakdownTeknisi"></div>
+            </div>
+        </div>
+
+        <!-- Preview Teks Rekapan -->
+        <div class="section-header">
+            <h3>Preview Teks Rekapan</h3>
+            <select id="recapFormat" onchange="renderRecapPreview()" style="width:auto; padding:6px 10px; font-size:0.82rem;">
+                <option value="detailed">Ringkasan + Daftar Pekerjaan</option>
+                <option value="summary">Ringkasan Statistik Saja</option>
+            </select>
+        </div>
+        <div class="preview-box" id="recapPreview"></div>
+
+        <div class="btn-group">
+            <button type="button" class="btn-copy btn-flex" onclick="copyRecap()">Salin Rekapan</button>
+            <button type="button" class="btn-wa btn-flex" onclick="sendRecapWA()">Kirim Rekapan WA</button>
+            <button type="button" class="btn-copy btn-flex" onclick="exportCSV()">Export CSV</button>
+            <button type="button" class="btn-drive btn-flex" id="btnDriveCsv" onclick="uploadCSVToDrive()">Simpan CSV ke Drive</button>
+        </div>
+
+        <div id="driveResultBox" class="drive-status-box"></div>
+
+        <!-- Daftar Laporan di Periode Ini -->
+        <div class="section-header">
+            <h3 id="listHeaderTitle">Daftar Laporan</h3>
+        </div>
+        <div class="report-list" id="recapList"></div>
+
+        <!-- Pengaturan Google Drive -->
+        <details class="tools-box" id="driveSettingsBox">
+            <summary>
+                <span>Integrasi Google Drive (Apps Script)</span>
+                <span id="driveConfigBadge" class="pill-warn">Belum Diatur</span>
+            </summary>
+            <div class="form-group">
+                <label for="gdriveWebAppUrl">URL Web App Google Apps Script (berakhiran /exec):</label>
+                <input type="url" id="gdriveWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec">
+            </div>
+            <div class="btn-group" style="margin-top:8px;">
+                <button type="button" class="btn-drive btn-sm" onclick="saveDriveUrl()">Simpan URL Drive</button>
+                <button type="button" class="btn-copy btn-sm" id="btnDriveJson" onclick="uploadJSONToDrive()">Backup JSON ke Drive</button>
+                <button type="button" class="btn-danger btn-sm" onclick="clearDriveUrl()">Reset URL</button>
+            </div>
+        </details>
+
+        <!-- Import & Backup Tools -->
+        <details class="tools-box">
+            <summary><span>Import Teks WA Lama &amp; Manajemen Data Lokal</span></summary>
+            <div class="form-group">
+                <label for="waImportInput">Paste satu atau beberapa teks Quick Report WA di sini:</label>
+                <textarea id="waImportInput" rows="4" placeholder="==> QUICK REPORT <==&#10;Senin 30-11-2026&#10;Teknisi : Irwan&#10;..."></textarea>
+            </div>
+            <div class="btn-group" style="margin-top:8px;">
+                <button type="button" class="btn-save btn-sm" onclick="importFromWAText()">Import Teks WA</button>
+                <button type="button" class="btn-copy btn-sm" onclick="exportJSON()">Download JSON</button>
+                <button type="button" class="btn-copy btn-sm" onclick="triggerImportJSON()">Restore JSON</button>
+                <button type="button" class="btn-danger btn-sm" onclick="clearAllReports()">Hapus Semua Data</button>
+                <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none;" onchange="importJSONFile(event)">
+            </div>
+        </details>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    const STORAGE_KEY = 'ts_quick_reports_v1';
+    const DRAFT_KEY = 'ts_quick_report_draft_v1';
+    const GDRIVE_URL_KEY = 'ts_gdrive_webapp_url_v1';
+
+    const hariIndo = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const bulanIndo = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    let reports = loadReports();
+    let editingId = null;
+    let lastSavedHash = null;
+    let recapMode = 'weekly'; // 'weekly' | 'monthly'
+    let anchorDateStr = getTodayLocalStr();
+    let anchorMonthStr = anchorDateStr.slice(0, 7);
+
+    // ===== Helpers Tanggal & Waktu =====
+    function getTodayLocalStr() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    }
+
+    function parseLocalDate(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return new Date(y, m - 1, d);
+    }
+
+    function formatDateToISO(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    }
+
+    function formatTanggalCustom(dateString) {
+        if (!dateString || !/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return '-';
+        const [year, month, day] = dateString.split('-');
+        const dateObj = parseLocalDate(dateString);
+        const namaHari = hariIndo[dateObj.getDay()];
+        return `${namaHari} ${day}-${month}-${year}`;
+    }
+
+    function formatTanggalPendek(dateString) {
+        if (!dateString) return '-';
+        const [year, month, day] = dateString.split('-');
+        return `${day} ${bulanIndo[Number(month) - 1].slice(0, 3)} ${year}`;
+    }
+
+    function getWeekRange(dateString) {
+        const dt = parseLocalDate(dateString);
+        const day = dt.getDay();
+        const diffToMonday = day === 0 ? -6 : 1 - day;
+        const monday = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + diffToMonday);
+        const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
+        return {
+            start: formatDateToISO(monday),
+            end: formatDateToISO(sunday),
+            monday,
+            sunday
+        };
+    }
+
+    function getISOWeekNumber(dateObj) {
+        const d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+        const dayNum = d.getUTCDay() || 7;
+        d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    }
+
+    function calcDurationMinutes(start, end) {
+        if (!start || !end) return 0;
+        const [sh, sm] = start.split(':').map(Number);
+        const [eh, em] = end.split(':').map(Number);
+        if (isNaN(sh) || isNaN(sm) || isNaN(eh) || isNaN(em)) return 0;
+        let diff = (eh * 60 + em) - (sh * 60 + sm);
+        if (diff < 0) diff += 24 * 60;
+        return diff;
+    }
+
+    function formatDuration(totalMinutes) {
+        if (!totalMinutes) return '0 mnt';
+        const hours = Math.floor(totalMinutes / 60);
+        const mins = totalMinutes % 60;
+        if (hours > 0 && mins > 0) return `${hours} jam ${mins} mnt`;
+        if (hours > 0) return `${hours} jam`;
+        return `${mins} mnt`;
+    }
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function copyTextWithFallback(text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(successMsg);
+            }).catch(() => fallbackCopy(text, successMsg));
+        } else {
+            fallbackCopy(text, successMsg);
+        }
+    }
+
+    function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            showToast(successMsg);
+        } catch (err) {
+            alert('Gagal menyalin otomatis. Silakan salin manual dari kotak preview.');
+        }
+        document.body.removeChild(ta);
+    }
+
+    function openWhatsApp(text) {
+        const encoded = encodeURIComponent(text);
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile) {
+            window.location.href = `whatsapp://send?text=${encoded}`;
+        } else {
+            window.open(`https://api.whatsapp.com/send?text=${encoded}`, '_blank');
+        }
+    }
+
+    // ===== Storage =====
+    function loadReports() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function persistReports() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+        updateBadgeCount();
+    }
+
+    function updateBadgeCount() {
+        document.getElementById('recapCountBadge').textContent = reports.length;
+    }
+
+    // ===== Tab Navigation =====
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        document.getElementById('tab-form').classList.toggle('active', tabName === 'form');
+        document.getElementById('tab-recap').classList.toggle('active', tabName === 'recap');
+        if (tabName === 'recap') {
+            renderRecap();
+        }
+    }
+
+    // ===== Form Quick Report =====
+    function getFormData() {
+        const tanggal = document.getElementById('tanggal').value;
+        const teknisi = Array.from(document.querySelectorAll('input[name="teknisi"]:checked'))
+            .map(cb => cb.value);
+        return {
+            tanggal,
+            teknisi,
+            pelanggan: document.getElementById('pelanggan').value.trim(),
+            alamat: document.getElementById('alamat').value.trim(),
+            bsc: document.getElementById('bsc').value,
+            activity: document.getElementById('activity').value,
+            jamMulai: document.getElementById('jamMulai').value,
+            jamSelesai: document.getElementById('jamSelesai').value,
+            status: document.getElementById('status').value,
+            keterangan: document.getElementById('keterangan').value.trim(),
+            nextStep: document.getElementById('nextStep').value.trim()
+        };
+    }
+
+    function ensureSelectOption(selectId, value) {
+        const sel = document.getElementById(selectId);
+        if (!value) {
+            sel.value = '';
+            return;
+        }
+        const exists = Array.from(sel.options).some(opt => opt.value === value);
+        if (!exists) {
+            const opt = document.createElement('option');
+            opt.value = value;
+            opt.textContent = value;
+            sel.appendChild(opt);
+        }
+        sel.value = value;
+    }
+
+    function setFormData(data) {
+        document.getElementById('tanggal').value = data.tanggal || getTodayLocalStr();
+        const techSet = new Set(data.teknisi || []);
+        document.querySelectorAll('input[name="teknisi"]').forEach(cb => {
+            cb.checked = techSet.has(cb.value);
+        });
+        document.getElementById('pelanggan').value = data.pelanggan || '';
+        document.getElementById('alamat').value = data.alamat || '';
+        ensureSelectOption('bsc', data.bsc || '');
+        ensureSelectOption('activity', data.activity || '');
+        document.getElementById('jamMulai').value = data.jamMulai || '09:00';
+        document.getElementById('jamSelesai').value = data.jamSelesai || '11:30';
+        ensureSelectOption('status', data.status || 'Done');
+        document.getElementById('keterangan').value = data.keterangan || '';
+        document.getElementById('nextStep').value = data.nextStep || '';
+        updatePreview();
+    }
+
+    function generateText(data = getFormData()) {
+        const tgl = formatTanggalCustom(data.tanggal);
+        const teknisiStr = (data.teknisi || []).join(', ');
+        return `==> QUICK REPORT <==\n` +
+               `${tgl}\n` +
+               `Teknisi\t\t: ${teknisiStr}\n` +
+               `Nama Pelanggan\t: ${data.pelanggan}\n` +
+               `Alamat\t\t: ${data.alamat}\n` +
+               `BSC/BTS\t\t: ${data.bsc}\n` +
+               `Activity\t\t: ${data.activity}\n` +
+               `Jam Mulai\t: ${data.jamMulai}\n` +
+               `Jam Selesai\t: ${data.jamSelesai}\n` +
+               `Status\t\t: ${data.status}\n` +
+               `Keterangan\t: ${data.keterangan}\n` +
+               `Next Step\t: ${data.nextStep}`;
+    }
+
+    function getFormHash(data) {
+        return JSON.stringify(data);
+    }
+
+    function updatePreview() {
+        const data = getFormData();
+        document.getElementById('preview').textContent = generateText(data);
+        if (!editingId) {
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+        }
+    }
+
+    function validateBeforeSave(data) {
+        if (!data.tanggal) {
+            showToast('Tanggal belum diisi.');
+            return false;
+        }
+        if (data.teknisi.length === 0) {
+            showToast('Pilih minimal 1 teknisi.');
+            return false;
+        }
+        if (!data.pelanggan && !data.activity && !data.bsc) {
+            showToast('Isi minimal Nama Pelanggan, BSC/BTS, atau Activity.');
+            return false;
+        }
+        return true;
+    }
+
+    function saveCurrentReport(showNotification = true) {
+        const data = getFormData();
+        if (!validateBeforeSave(data)) return false;
+
+        const currentHash = getFormHash(data);
+
+        if (editingId) {
+            const idx = reports.findIndex(r => r.id === editingId);
+            if (idx !== -1) {
+                reports[idx] = {
+                    ...reports[idx],
+                    ...data,
+                    updatedAt: new Date().toISOString()
+                };
+                persistReports();
+                lastSavedHash = currentHash;
+                if (showNotification) showToast('Laporan berhasil diperbarui di Rekapan.');
+                cancelEdit(false);
+                return true;
+            }
+        }
+
+        if (!showNotification && lastSavedHash === currentHash) {
+            return true;
+        }
+
+        const record = {
+            id: 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            ...data,
+            createdAt: new Date().toISOString()
+        };
+        reports.push(record);
+        persistReports();
+        lastSavedHash = currentHash;
+        if (showNotification) showToast('Laporan tersimpan ke Rekapan.');
+        return true;
+    }
+
+    function copyReport() {
+        const data = getFormData();
+        const text = generateText(data);
+        if (document.getElementById('autoSaveOnSend').checked) {
+            saveCurrentReport(false);
+        }
+        copyTextWithFallback(text, 'Laporan berhasil disalin!');
+    }
+
+    function sendWA() {
+        const data = getFormData();
+        const text = generateText(data);
+        if (document.getElementById('autoSaveOnSend').checked) {
+            saveCurrentReport(false);
+        }
+        openWhatsApp(text);
+    }
+
+    function resetForm() {
+        editingId = null;
+        lastSavedHash = null;
+        document.getElementById('editBanner').classList.remove('visible');
+        document.getElementById('btnSaveReport').textContent = 'Simpan ke Rekapan';
+        setFormData({
+            tanggal: getTodayLocalStr(),
+            teknisi: ['Irwan'],
+            pelanggan: '',
+            alamat: '',
+            bsc: '',
+            activity: '',
+            jamMulai: '09:00',
+            jamSelesai: '11:30',
+            status: 'Done',
+            keterangan: '',
+            nextStep: ''
+        });
+        localStorage.removeItem(DRAFT_KEY);
+        showToast('Form direset.');
+    }
+
+    function editReport(id) {
+        const item = reports.find(r => r.id === id);
+        if (!item) return;
+        editingId = id;
+        lastSavedHash = null;
+        setFormData(item);
+        document.getElementById('editBanner').classList.add('visible');
+        document.getElementById('editBannerText').textContent =
+            `Mengedit: ${item.pelanggan || item.activity || 'Laporan'} (${formatTanggalPendek(item.tanggal)})`;
+        document.getElementById('btnSaveReport').textContent = 'Update Rekapan';
+        switchTab('form');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEdit(restoreDraft = true) {
+        editingId = null;
+        document.getElementById('editBanner').classList.remove('visible');
+        document.getElementById('btnSaveReport').textContent = 'Simpan ke Rekapan';
+        if (restoreDraft) {
+            resetForm();
+        }
+    }
+
+    function deleteReport(id) {
+        const item = reports.find(r => r.id === id);
+        if (!item) return;
+        if (!confirm(`Hapus laporan "${item.pelanggan || item.activity || 'ini'}" (${formatTanggalPendek(item.tanggal)})?`)) {
+            return;
+        }
+        reports = reports.filter(r => r.id !== id);
+        if (editingId === id) cancelEdit(false);
+        persistReports();
+        renderRecap();
+        showToast('Laporan dihapus.');
+    }
+
+    // ===== Rekapan Mingguan & Bulanan =====
+    function setRecapMode(mode) {
+        recapMode = mode;
+        document.querySelectorAll('.seg-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.mode === mode);
+        });
+        const isWeekly = mode === 'weekly';
+        document.getElementById('anchorLabel').textContent = isWeekly ? 'Pilih Tanggal / Minggu' : 'Pilih Bulan';
+        document.getElementById('recapAnchorDate').style.display = isWeekly ? 'block' : 'none';
+        document.getElementById('recapAnchorMonth').style.display = isWeekly ? 'none' : 'block';
+        renderRecap();
+    }
+
+    function shiftPeriod(delta) {
+        if (recapMode === 'weekly') {
+            const dt = parseLocalDate(anchorDateStr);
+            dt.setDate(dt.getDate() + delta * 7);
+            anchorDateStr = formatDateToISO(dt);
+            document.getElementById('recapAnchorDate').value = anchorDateStr;
+        } else {
+            const [y, m] = anchorMonthStr.split('-').map(Number);
+            const dt = new Date(y, m - 1 + delta, 1);
+            anchorMonthStr = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+            document.getElementById('recapAnchorMonth').value = anchorMonthStr;
+        }
+        renderRecap();
+    }
+
+    function getFilteredRecapData() {
+        const techFilter = document.getElementById('filterTeknisi').value;
+        const statusFilter = document.getElementById('filterStatus').value;
+
+        let periodTitle = '';
+        let periodSubtitle = '';
+        let rangeStart = '';
+        let rangeEnd = '';
+
+        if (recapMode === 'weekly') {
+            const wk = getWeekRange(anchorDateStr);
+            rangeStart = wk.start;
+            rangeEnd = wk.end;
+            const weekNum = getISOWeekNumber(wk.monday);
+            periodTitle = `Minggu ke-${weekNum} (${wk.monday.getFullYear()})`;
+            periodSubtitle = `${formatTanggalPendek(wk.start)} s/d ${formatTanggalPendek(wk.end)}`;
+        } else {
+            const [y, m] = anchorMonthStr.split('-').map(Number);
+            periodTitle = `${bulanIndo[m - 1]} ${y}`;
+            const lastDay = new Date(y, m, 0).getDate();
+            rangeStart = `${anchorMonthStr}-01`;
+            rangeEnd = `${anchorMonthStr}-${String(lastDay).padStart(2, '0')}`;
+            periodSubtitle = `01 - ${lastDay} ${bulanIndo[m - 1]} ${y}`;
+        }
+
+        const filtered = reports
+            .filter(r => {
+                if (!r.tanggal) return false;
+                const inPeriod = recapMode === 'weekly'
+                    ? (r.tanggal >= rangeStart && r.tanggal <= rangeEnd)
+                    : r.tanggal.startsWith(anchorMonthStr);
+                if (!inPeriod) return false;
+                if (techFilter && !(r.teknisi || []).includes(techFilter)) return false;
+                if (statusFilter && r.status !== statusFilter) return false;
+                return true;
+            })
+            .sort((a, b) => {
+                if (a.tanggal !== b.tanggal) return a.tanggal.localeCompare(b.tanggal);
+                return (a.jamMulai || '').localeCompare(b.jamMulai || '');
+            });
+
+        return { filtered, periodTitle, periodSubtitle, techFilter, statusFilter };
+    }
+
+    function computeStats(items) {
+        const statusCounts = { 'Done': 0, 'On Progress': 0, 'Pending': 0, 'Monitoring': 0 };
+        const activityCounts = {};
+        const bscCounts = {};
+        const teknisiCounts = {};
+        let totalMinutes = 0;
+
+        items.forEach(item => {
+            if (statusCounts[item.status] !== undefined) {
+                statusCounts[item.status]++;
+            } else if (item.status) {
+                statusCounts[item.status] = (statusCounts[item.status] || 0) + 1;
+            }
+
+            const act = item.activity || '(Tanpa Activity)';
+            activityCounts[act] = (activityCounts[act] || 0) + 1;
+
+            const bsc = item.bsc || '(Tanpa BSC/BTS)';
+            bscCounts[bsc] = (bscCounts[bsc] || 0) + 1;
+
+            (item.teknisi || []).forEach(t => {
+                teknisiCounts[t] = (teknisiCounts[t] || 0) + 1;
+            });
+
+            totalMinutes += calcDurationMinutes(item.jamMulai, item.jamSelesai);
+        });
+
+        return { statusCounts, activityCounts, bscCounts, teknisiCounts, totalMinutes };
+    }
+
+    function renderBreakdownBox(containerId, countMap) {
+        const container = document.getElementById(containerId);
+        const entries = Object.entries(countMap).sort((a, b) => b[1] - a[1]);
+        if (entries.length === 0) {
+            container.innerHTML = '<div class="breakdown-empty">Belum ada data</div>';
+            return;
+        }
+        container.innerHTML = entries.map(([key, val]) =>
+            `<div class="breakdown-row"><span>${escapeHtml(key)}</span><strong>${val}</strong></div>`
+        ).join('');
+    }
+
+    function generateRecapText() {
+        const { filtered, periodTitle, periodSubtitle, techFilter, statusFilter } = getFilteredRecapData();
+        const stats = computeStats(filtered);
+        const formatMode = document.getElementById('recapFormat').value;
+        const labelPeriode = recapMode === 'weekly' ? 'MINGGUAN' : 'BULANAN';
+
+        let lines = [];
+        lines.push(`==> REKAPAN QUICK REPORT (${labelPeriode}) <==`);
+        lines.push(`Periode : ${periodTitle} (${periodSubtitle})`);
+        if (techFilter) lines.push(`Filter Teknisi : ${techFilter}`);
+        if (statusFilter) lines.push(`Filter Status  : ${statusFilter}`);
+        lines.push(`Total Pekerjaan: ${filtered.length}`);
+        lines.push(`Total Durasi   : ${formatDuration(stats.totalMinutes)}`);
+        lines.push('');
+
+        lines.push(`*Ringkasan Status:*`);
+        lines.push(`- Done        : ${stats.statusCounts['Done'] || 0}`);
+        lines.push(`- On Progress : ${stats.statusCounts['On Progress'] || 0}`);
+        lines.push(`- Pending     : ${stats.statusCounts['Pending'] || 0}`);
+        lines.push(`- Monitoring  : ${stats.statusCounts['Monitoring'] || 0}`);
+
+        const actEntries = Object.entries(stats.activityCounts).sort((a, b) => b[1] - a[1]);
+        if (actEntries.length) {
+            lines.push('');
+            lines.push(`*Per Activity:*`);
+            actEntries.forEach(([k, v]) => lines.push(`- ${k}: ${v}`));
+        }
+
+        const bscEntries = Object.entries(stats.bscCounts).sort((a, b) => b[1] - a[1]);
+        if (bscEntries.length) {
+            lines.push('');
+            lines.push(`*Per BSC/BTS:*`);
+            bscEntries.forEach(([k, v]) => lines.push(`- ${k}: ${v}`));
+        }
+
+        const techEntries = Object.entries(stats.teknisiCounts).sort((a, b) => b[1] - a[1]);
+        if (techEntries.length) {
+            lines.push('');
+            lines.push(`*Kehadiran / Tugas Teknisi:*`);
+            techEntries.forEach(([k, v]) => lines.push(`- ${k}: ${v} laporan`));
+        }
+
+        if (formatMode === 'detailed') {
+            lines.push('');
+            lines.push(`*Daftar Pekerjaan (${filtered.length}):*`);
+            if (filtered.length === 0) {
+                lines.push(`(Belum ada laporan pada periode ini)`);
+            } else {
+                filtered.forEach((item, idx) => {
+                    const jam = (item.jamMulai || item.jamSelesai)
+                        ? `${item.jamMulai || '?'} - ${item.jamSelesai || '?'}`
+                        : '-';
+                    const tech = (item.teknisi || []).join(', ') || '-';
+                    const lokasi = [item.pelanggan, item.bsc].filter(Boolean).join(' | ') || '-';
+                    lines.push(`${idx + 1}. [${formatTanggalCustom(item.tanggal)}] ${item.activity || '-'} (${item.status})`);
+                    lines.push(`   Pelanggan/Site: ${lokasi}`);
+                    lines.push(`   Teknisi: ${tech} | Jam: ${jam}`);
+                    if (item.keterangan) lines.push(`   Ket: ${item.keterangan}`);
+                    if (item.nextStep) lines.push(`   Next: ${item.nextStep}`);
+                });
+            }
+        }
+
+        return lines.join('\n');
+    }
+
+    function renderRecapPreview() {
+        document.getElementById('recapPreview').textContent = generateRecapText();
+    }
+
+    function renderRecap() {
+        const { filtered, periodTitle, periodSubtitle } = getFilteredRecapData();
+        const stats = computeStats(filtered);
+
+        document.getElementById('periodTitle').textContent = periodTitle;
+        document.getElementById('periodSubtitle').textContent = periodSubtitle;
+        document.getElementById('listHeaderTitle').textContent = `Daftar Laporan (${filtered.length})`;
+
+        document.getElementById('recapStatsGrid').innerHTML = `
+            <div class="stat-card">
+                <div class="stat-value">${filtered.length}</div>
+                <div class="stat-label">Total Laporan</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" style="color: var(--success);">${stats.statusCounts['Done'] || 0}</div>
+                <div class="stat-label">Done</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" style="color: var(--info);">${stats.statusCounts['On Progress'] || 0}</div>
+                <div class="stat-label">On Progress</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" style="color: var(--warning);">${stats.statusCounts['Pending'] || 0}</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" style="color: #c084fc;">${stats.statusCounts['Monitoring'] || 0}</div>
+                <div class="stat-label">Monitoring</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" style="font-size:1rem; padding-top:4px;">${formatDuration(stats.totalMinutes)}</div>
+                <div class="stat-label">Total Durasi</div>
+            </div>
+        `;
+
+        renderBreakdownBox('breakdownActivity', stats.activityCounts);
+        renderBreakdownBox('breakdownBsc', stats.bscCounts);
+        renderBreakdownBox('breakdownTeknisi', stats.teknisiCounts);
+
+        const listEl = document.getElementById('recapList');
+        if (filtered.length === 0) {
+            listEl.innerHTML = `<div class="empty-state">Belum ada laporan tersimpan untuk periode ini.<br>Simpan laporan dari tab <strong>Buat Laporan</strong> atau import teks WA di bawah.</div>`;
+        } else {
+            listEl.innerHTML = filtered.map(item => {
+                const statusClass = 'status-' + String(item.status || 'Done').replace(/\s+/g, '-');
+                const techStr = (item.teknisi || []).join(', ') || '-';
+                const title = item.pelanggan || item.activity || '(Tanpa Nama)';
+                return `
+                    <div class="report-item">
+                        <div class="report-top">
+                            <div>
+                                <div class="report-title">${escapeHtml(title)}</div>
+                                <div class="report-meta">
+                                    ${escapeHtml(formatTanggalCustom(item.tanggal))} &bull; ${escapeHtml(item.jamMulai || '-')} - ${escapeHtml(item.jamSelesai || '-')}
+                                </div>
+                            </div>
+                            <span class="status-pill ${escapeHtml(statusClass)}">${escapeHtml(item.status || '-')}</span>
+                        </div>
+                        <div class="report-meta">
+                            <strong>Activity:</strong> ${escapeHtml(item.activity || '-')} &bull; <strong>Site:</strong> ${escapeHtml(item.bsc || '-')}<br>
+                            <strong>Teknisi:</strong> ${escapeHtml(techStr)}
+                            ${item.alamat ? `<br><strong>Alamat:</strong> ${escapeHtml(item.alamat)}` : ''}
+                            ${item.keterangan ? `<br><strong>Ket:</strong> ${escapeHtml(item.keterangan)}` : ''}
+                            ${item.nextStep ? `<br><strong>Next Step:</strong> ${escapeHtml(item.nextStep)}` : ''}
+                        </div>
+                        <div class="report-actions">
+                            <button type="button" class="btn-copy btn-sm" data-action="edit" data-id="${escapeHtml(item.id)}">Edit</button>
+                            <button type="button" class="btn-danger btn-sm" data-action="delete" data-id="${escapeHtml(item.id)}">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        renderRecapPreview();
+    }
+
+    function copyRecap() {
+        copyTextWithFallback(generateRecapText(), 'Rekapan berhasil disalin!');
+    }
+
+    function sendRecapWA() {
+        openWhatsApp(generateRecapText());
+    }
+
+    // ===== Builder CSV =====
+    function buildCSVPayload() {
+        const { filtered, periodTitle } = getFilteredRecapData();
+        if (filtered.length === 0) return null;
+
+        const headers = ['Tanggal', 'Teknisi', 'Nama Pelanggan', 'Alamat', 'BSC/BTS', 'Activity', 'Jam Mulai', 'Jam Selesai', 'Durasi (Menit)', 'Status', 'Keterangan', 'Next Step'];
+        const csvEscape = val => `"${String(val || '').replace(/"/g, '""')}"`;
+        const rows = [headers.join(',')];
+
+        filtered.forEach(r => {
+            rows.push([
+                r.tanggal,
+                (r.teknisi || []).join('; '),
+                r.pelanggan,
+                r.alamat,
+                r.bsc,
+                r.activity,
+                r.jamMulai,
+                r.jamSelesai,
+                calcDurationMinutes(r.jamMulai, r.jamSelesai),
+                r.status,
+                r.keterangan,
+                r.nextStep
+            ].map(csvEscape).join(','));
+        });
+
+        const cleanTitle = periodTitle.replace(/[^a-zA-Z0-9_-]+/g, '_').toLowerCase();
+        return {
+            filename: `rekapan-${recapMode}-${cleanTitle}.csv`,
+            csvText: rows.join('\n')
+        };
+    }
+
+    // ===== Integrasi Google Drive =====
+    function getDriveUrl() {
+        return (localStorage.getItem(GDRIVE_URL_KEY) || '').trim();
+    }
+
+    function updateDriveConfigUI() {
+        const url = getDriveUrl();
+        const badge = document.getElementById('driveConfigBadge');
+        document.getElementById('gdriveWebAppUrl').value = url;
+        if (url && url.startsWith('https://script.google.com/')) {
+            badge.textContent = 'Terhubung';
+            badge.className = 'pill-ok';
+        } else {
+            badge.textContent = 'Belum Diatur';
+            badge.className = 'pill-warn';
+        }
+    }
+
+    function saveDriveUrl() {
+        const input = document.getElementById('gdriveWebAppUrl').value.trim();
+        if (!input || !input.startsWith('https://script.google.com/')) {
+            showToast('Masukkan URL Web App Apps Script yang valid (https://script.google.com/...).');
+            return;
+        }
+        localStorage.setItem(GDRIVE_URL_KEY, input);
+        updateDriveConfigUI();
+        showToast('URL Google Drive tersimpan!');
+    }
+
+    function clearDriveUrl() {
+        localStorage.removeItem(GDRIVE_URL_KEY);
+        updateDriveConfigUI();
+        document.getElementById('driveResultBox').classList.remove('visible');
+        showToast('URL Google Drive dihapus.');
+    }
+
+    async function sendFileToGoogleDrive({ filename, mimeType, content, triggerBtn, defaultLabel }) {
+        const webAppUrl = getDriveUrl();
+        if (!webAppUrl) {
+            const box = document.getElementById('driveSettingsBox');
+            box.open = true;
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('Tempel URL Web App Google Drive terlebih dahulu.');
+            return;
+        }
+
+        const resultBox = document.getElementById('driveResultBox');
+        resultBox.classList.remove('visible');
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = 'Mengunggah ke Drive...';
+
+        try {
+            const response = await fetch(webAppUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ filename, mimeType, content })
+            });
+
+            const res = await response.json();
+            if (res.status === 'success') {
+                resultBox.innerHTML = `Berhasil disimpan ke folder <strong>${escapeHtml(res.folderName)}</strong>: <a href="${escapeHtml(res.fileUrl)}" target="_blank" rel="noopener">${escapeHtml(res.fileName)}</a>`;
+                resultBox.classList.add('visible');
+                showToast('File berhasil disimpan ke Google Drive!');
+            } else {
+                throw new Error(res.message || 'Gagal menyimpan di Apps Script.');
+            }
+        } catch (err) {
+            showToast('Gagal upload ke Google Drive. Cek URL atau izin deployment.');
+            resultBox.innerHTML = `Error upload Google Drive: ${escapeHtml(err.message)}`;
+            resultBox.classList.add('visible');
+        } finally {
+            triggerBtn.disabled = false;
+            triggerBtn.textContent = defaultLabel;
+        }
+    }
+
+    function uploadCSVToDrive() {
+        const payload = buildCSVPayload();
+        if (!payload) {
+            showToast('Tidak ada data pada periode ini untuk disimpan ke Drive.');
+            return;
+        }
+        sendFileToGoogleDrive({
+            filename: payload.filename,
+            mimeType: 'text/csv',
+            content: payload.csvText,
+            triggerBtn: document.getElementById('btnDriveCsv'),
+            defaultLabel: 'Simpan CSV ke Drive'
+        });
+    }
+
+    function uploadJSONToDrive() {
+        if (reports.length === 0) {
+            showToast('Data rekapan masih kosong.');
+            return;
+        }
+        sendFileToGoogleDrive({
+            filename: `backup-quick-report-${getTodayLocalStr()}.json`,
+            mimeType: 'application/json',
+            content: JSON.stringify(reports, null, 2),
+            triggerBtn: document.getElementById('btnDriveJson'),
+            defaultLabel: 'Backup JSON ke Drive'
+        });
+    }
+
+    // ===== Export / Import Lokal =====
+    function exportCSV() {
+        const payload = buildCSVPayload();
+        if (!payload) {
+            showToast('Tidak ada data pada periode ini untuk diexport.');
+            return;
+        }
+        const blob = new Blob(['\uFEFF' + payload.csvText], { type: 'text/csv;charset=utf-8;' });
+        downloadBlob(blob, payload.filename);
+        showToast('File CSV berhasil diunduh.');
+    }
+
+    function exportJSON() {
+        const blob = new Blob([JSON.stringify(reports, null, 2)], { type: 'application/json' });
+        downloadBlob(blob, `backup-quick-report-${getTodayLocalStr()}.json`);
+        showToast('Backup JSON berhasil diunduh.');
+    }
+
+    function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function triggerImportJSON() {
+        document.getElementById('jsonFileInput').click();
+    }
+
+    function importJSONFile(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                if (!Array.isArray(parsed)) throw new Error('Format tidak valid');
+                const existingIds = new Set(reports.map(r => r.id));
+                let added = 0;
+                parsed.forEach(item => {
+                    if (item && item.tanggal) {
+                        const id = item.id && !existingIds.has(item.id)
+                            ? item.id
+                            : 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+                        existingIds.add(id);
+                        reports.push({ ...item, id });
+                        added++;
+                    }
+                });
+                persistReports();
+                renderRecap();
+                showToast(`${added} laporan berhasil di-restore.`);
+            } catch {
+                showToast('File JSON tidak valid.');
+            }
+            event.target.value = '';
+        };
+        reader.readAsText(file);
+    }
+
+    function importFromWAText() {
+        const raw = document.getElementById('waImportInput').value.trim();
+        if (!raw) {
+            showToast('Tempel teks laporan WA terlebih dahulu.');
+            return;
+        }
+        const blocks = raw.split(/==>\s*QUICK REPORT\s*<==/i).map(b => b.trim()).filter(Boolean);
+        let imported = 0;
+
+        blocks.forEach(block => {
+            const lines = block.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const item = {
+                id: 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                tanggal: getTodayLocalStr(),
+                teknisi: [],
+                pelanggan: '',
+                alamat: '',
+                bsc: '',
+                activity: '',
+                jamMulai: '',
+                jamSelesai: '',
+                status: 'Done',
+                keterangan: '',
+                nextStep: '',
+                createdAt: new Date().toISOString()
+            };
+
+            lines.forEach(line => {
+                const dateMatch = line.match(/(\d{2})-(\d{2})-(\d{4})/);
+                if (dateMatch && !line.includes(':')) {
+                    item.tanggal = `${dateMatch[3]}-${dateMatch[2]}-${dateMatch[1]}`;
+                    return;
+                }
+                const colonIdx = line.indexOf(':');
+                if (colonIdx === -1) return;
+                const key = line.slice(0, colonIdx).trim().toLowerCase();
+                const val = line.slice(colonIdx + 1).trim();
+
+                if (key.startsWith('teknisi')) {
+                    item.teknisi = val.split(',').map(s => s.trim()).filter(Boolean);
+                } else if (key.includes('pelanggan')) {
+                    item.pelanggan = val;
+                } else if (key.startsWith('alamat')) {
+                    item.alamat = val;
+                } else if (key.includes('bsc') || key.includes('bts')) {
+                    item.bsc = val;
+                } else if (key.startsWith('activity')) {
+                    item.activity = val;
+                } else if (key.includes('mulai')) {
+                    item.jamMulai = val;
+                } else if (key.includes('selesai')) {
+                    item.jamSelesai = val;
+                } else if (key.startsWith('status')) {
+                    item.status = val || 'Done';
+                } else if (key.startsWith('keterangan')) {
+                    item.keterangan = val;
+                } else if (key.includes('next')) {
+                    item.nextStep = val;
+                }
+            });
+
+            if (item.pelanggan || item.activity || item.bsc || item.teknisi.length > 0) {
+                reports.push(item);
+                imported++;
+            }
+        });
+
+        if (imported > 0) {
+            persistReports();
+            renderRecap();
+            document.getElementById('waImportInput').value = '';
+            showToast(`${imported} laporan WA berhasil diimport ke Rekapan.`);
+        } else {
+            showToast('Format laporan WA tidak dikenali.');
+        }
+    }
+
+    function clearAllReports() {
+        if (reports.length === 0) {
+            showToast('Data rekapan sudah kosong.');
+            return;
+        }
+        if (!confirm(`Hapus semua ${reports.length} data laporan yang tersimpan? Tindakan ini tidak bisa dibatalkan.`)) {
+            return;
+        }
+        reports = [];
+        cancelEdit(false);
+        persistReports();
+        renderRecap();
+        showToast('Semua data rekapan dihapus.');
+    }
+
+    // ===== Init & Event Listeners =====
+    (function init() {
+        const savedDraft = (() => {
+            try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch { return null; }
+        })();
+
+        if (savedDraft) {
+            setFormData(savedDraft);
+        } else {
+            document.getElementById('tanggal').value = getTodayLocalStr();
+            updatePreview();
+        }
+
+        document.getElementById('recapAnchorDate').value = anchorDateStr;
+        document.getElementById('recapAnchorMonth').value = anchorMonthStr;
+
+        document.getElementById('recapAnchorDate').addEventListener('change', e => {
+            if (e.target.value) {
+                anchorDateStr = e.target.value;
+                renderRecap();
+            }
+        });
+        document.getElementById('recapAnchorMonth').addEventListener('change', e => {
+            if (e.target.value) {
+                anchorMonthStr = e.target.value;
+                renderRecap();
+            }
+        });
+
+        document.querySelectorAll('#tab-form input, #tab-form select, #tab-form textarea').forEach(el => {
+            if (el.id === 'autoSaveOnSend') return;
+            el.addEventListener('input', updatePreview);
+            el.addEventListener('change', updatePreview);
+        });
+
+        document.getElementById('recapList').addEventListener('click', e => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const id = btn.dataset.id;
+            if (btn.dataset.action === 'edit') editReport(id);
+            if (btn.dataset.action === 'delete') deleteReport(id);
+        });
+
+        updateBadgeCount();
+        updateDriveConfigUI();
+    })();
+</script>
+
+</body>
+</html>
